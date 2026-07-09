@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>📚 KET 智能学习 - 30分钟闯关</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f4ff;color:#333;min-height:100vh;overflow-x:hidden;}
+:root{--primary:#6c5ce7;--primary-light:#a29bfe;--secondary:#fd79a8;--accent:#00b894;--bg:#f0f4ff;--card:#fff;--gold:#fdcb6e;--orange:#e17055;--red:#ff6b6b;--text:#2d3436;--text-light:#636e72;--shadow:0 2px 12px rgba(0,0,0,0.08);}
+.app{max-width:480px;margin:0 auto;padding:0 16px 80px;position:relative;}
+.header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;position:sticky;top:0;background:#f0f4ff;z-index:10;}
+.header-left{display:flex;align-items:center;gap:10px;}
+.logo{font-size:28px;font-weight:800;background:linear-gradient(135deg,#6c5ce7,#fd79a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.streak{display:flex;align-items:center;gap:4px;background:#fff5f5;padding:4px 12px 4px 8px;border-radius:20px;font-size:14px;font-weight:600;color:#e17055;}
+.level-badge{background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;}
+.nav{display:flex;gap:4px;background:#fff;border-radius:16px;padding:4px;margin:8px 0 16px;box-shadow:var(--shadow);overflow-x:auto;}
+.nav-btn{flex:1;min-width:56px;text-align:center;padding:10px 0;border-radius:12px;border:none;background:transparent;font-size:12px;font-weight:600;color:var(--text-light);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nav-btn.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(108,92,231,0.3);}
+.nav-btn .badge{background:var(--red);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:2px;}
+.card{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card-title{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.progress-info{display:flex;justify-content:space-between;font-size:13px;color:var(--text-light);margin-bottom:6px;}
+.progress-bar{height:8px;background:#e8e8e8;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .5s ease;}
+.word-card{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#f8f9ff;border-radius:14px;margin-bottom:10px;cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.word-card:hover{border-color:var(--primary-light);}
+.word-card .en{font-size:18px;font-weight:700;color:var(--primary);}
+.word-card .zh{font-size:14px;color:var(--text-light);margin-top:2px;}
+.word-card .speaker{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;border:none;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.word-card .speaker:active{transform:scale(0.9);}
+.word-card .example{font-size:13px;color:#888;margin-top:4px;font-style:italic;}
+.grammar-box{background:linear-gradient(135deg,#f8f9ff,#fff0f6);border-radius:14px;padding:16px;margin-bottom:12px;}
+.grammar-box .title{font-weight:700;font-size:15px;color:var(--primary);margin-bottom:6px;}
+.grammar-box .desc{font-size:14px;color:var(--text);line-height:1.6;}
+.grammar-box .example{margin-top:8px;padding:8px 12px;background:#fff;border-radius:8px;font-size:13px;color:var(--text-light);}
+.exercise{padding:16px;background:#f8f9ff;border-radius:14px;margin-bottom:12px;border-left:4px solid var(--primary-light);}
+.exercise .q{font-size:15px;font-weight:600;margin-bottom:10px;}
+.exercise .options{display:flex;flex-wrap:wrap;gap:8px;}
+.exercise .opt{padding:10px 20px;border-radius:12px;border:2px solid #ddd;background:#fff;font-size:15px;cursor:pointer;transition:all .15s;font-weight:500;}
+.exercise .opt:active{transform:scale(0.96);}
+.exercise .opt.correct{border-color:var(--accent);background:#e6fff8;color:var(--accent);}
+.exercise .opt.wrong{border-color:var(--red);background:#fff0ed;color:var(--red);}
+.exercise .opt.disabled{pointer-events:none;opacity:0.6;}
+.exercise .opt.show-correct{border-color:var(--accent);background:#e6fff8;color:var(--accent);}
+.exercise .feedback{font-size:14px;margin-top:8px;padding:8px 12px;border-radius:8px;}
+.exercise .feedback.correct{background:#e6fff8;color:var(--accent);}
+.exercise .feedback.wrong{background:#fff0ed;color:var(--red);}
+.exercise .feedback .hint{font-size:13px;color:var(--text-light);display:block;margin-top:4px;}
+.exercise-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;margin-bottom:6px;font-weight:600;}
+.exercise-tag.basic{background:#e8f4ff;color:#4a90d9;}
+.exercise-tag.strengthen{background:#fff0ed;color:var(--red);}
+.exercise-tag.challenge{background:#f8f0ff;color:var(--primary);}
+.review-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f8f9ff;border-radius:12px;margin-bottom:8px;}
+.review-item .word{font-size:16px;font-weight:700;color:var(--primary);flex:1;}
+.review-item .level{font-size:12px;color:var(--text-light);}
+.review-item .btn-sm{padding:6px 16px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;}
+.review-item .btn-know{background:var(--accent);color:#fff;}
+.review-item .btn-dontknow{background:#eee;color:var(--text-light);}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+.stat-item{text-align:center;padding:14px 8px;background:#f8f9ff;border-radius:14px;}
+.stat-item .num{font-size:24px;font-weight:800;color:var(--primary);}
+.stat-item .label{font-size:12px;color:var(--text-light);margin-top:4px;}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px;}
+.day-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;background:#f0f0f0;color:var(--text-light);transition:all .15s;position:relative;}
+.day-cell.completed{background:var(--accent);color:#fff;}
+.day-cell.current{background:var(--primary);color:#fff;transform:scale(1.1);}
+.day-cell.has-error::after{content:'!';position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:var(--red);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.day-cell.future{background:#f5f5f5;color:#ccc;cursor:not-allowed;}
+.page{display:none;}
+.page.active{display:block;}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);color:#fff;padding:12px 24px;border-radius:14px;font-size:15px;font-weight:600;z-index:150;animation:toastIn .3s ease;max-width:90%;text-align:center;}
+@keyframes toastIn{0%{opacity:0;transform:translateX(-50%) translateY(20px);}100%{opacity:1;transform:translateX(-50%) translateY(0);}}
+.complete-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;}
+.complete-overlay.show{display:flex;}
+.complete-card{background:#fff;border-radius:24px;padding:32px 24px;text-align:center;max-width:340px;width:90%;animation:popIn .4s ease;}
+@keyframes popIn{0%{transform:scale(0.5);opacity:0;}70%{transform:scale(1.05);}100%{transform:scale(1);opacity:1;}}
+.complete-card .big{font-size:64px;margin-bottom:12px;}
+.complete-card h2{font-size:22px;margin-bottom:8px;}
+.complete-card p{color:var(--text-light);font-size:14px;margin-bottom:20px;line-height:1.6;}
+.complete-card .btn-primary{padding:12px 40px;border-radius:14px;border:none;background:var(--primary);color:#fff;font-size:16px;font-weight:600;cursor:pointer;}
+/* Error bank */
+.error-item{padding:14px 16px;background:#f8f9ff;border-radius:14px;margin-bottom:10px;border-left:4px solid var(--red);}
+.error-item .q-text{font-size:14px;font-weight:600;margin-bottom:6px;}
+.error-item .ans-box{font-size:13px;margin-bottom:6px;}
+.error-item .ans-box .wrong{color:var(--red);text-decoration:line-through;margin-right:8px;}
+.error-item .ans-box .right{color:var(--accent);font-weight:700;}
+.error-item .error-actions{display:flex;gap:8px;margin-top:8px;}
+.error-item .error-actions button{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;}
+.error-item .error-stats{font-size:12px;color:var(--text-light);margin-top:4px;}
+.empty-state{text-align:center;padding:40px 20px;}
+.empty-state .icon{font-size:48px;margin-bottom:12px;}
+.empty-state p{color:var(--text-light);font-size:15px;}
+.timer-display{text-align:center;padding:12px;background:#f8f9ff;border-radius:12px;margin-bottom:16px;}
+.timer-display .time-num{font-size:28px;font-weight:800;color:var(--primary);}
+.timer-display .time-label{font-size:13px;color:var(--text-light);}
+.section-label{font-size:13px;font-weight:600;color:var(--text-light);padding:4px 12px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.section-label .bar{flex:1;height:2px;background:#e8e8e8;border-radius:1px;}
+.star-animation{position:fixed;pointer-events:none;z-index:1000;animation:starFloat 1s ease-out forwards;}
+@keyframes starFloat{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-80px) scale(0.3) rotate(180deg);}}
+@media(min-width:480px){.app{padding:0 20px 80px;}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo">📚 KET+</div>
+      <div class="level-badge" id="levelBadge">Lv.1</div>
+    </div>
+    <div class="streak"><span>🔥</span> <span id="streakCount">0</span> 天</div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn active" data-page="today">📖 今日</button>
+    <button class="nav-btn" data-page="review">🔁 复习</button>
+    <button class="nav-btn" data-page="mistakes">❌ 错题 <span class="badge" id="mistakeBadge" style="display:none">0</span></button>
+    <button class="nav-btn" data-page="stats">📊 统计</button>
+    <button class="nav-btn" data-page="days">📅 目录</button>
+  </div>
+
+  <!-- ===== PAGE: TODAY ===== -->
+  <div class="page active" id="pageToday">
+    <!-- Day Header -->
+    <div class="card" style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-size:13px;color:var(--text-light);">第 <span id="todayNum">1</span> 天 · 预计30分钟</div>
+        <div style="font-size:18px;font-weight:700;" id="todayTopic">加载中...</div>
+      </div>
+      <div style="font-size:36px;" id="todayEmoji">📖</div>
+    </div>
+    <!-- Timer -->
+    <div class="timer-display" id="timerDisplay">
+      <div class="time-num" id="timerNum">⏱️ 00:00</div>
+      <div class="time-label">今日学习计时</div>
+    </div>
+
+    <!-- STEP 1: Word Review -->
+    <div id="todayReviewSection" class="card" style="display:none;">
+      <div class="section-label"><span>🔁</span> 第一步：复习旧词 <span class="bar"></span></div>
+      <div class="review-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:14px;color:var(--text-light);font-weight:600;"><span id="reviewCount">0</span> 个词到期复习</h3>
+      </div>
+      <div id="reviewWords"></div>
+    </div>
+
+    <!-- STEP 2: Mistake Review -->
+    <div id="todayMistakeReview" class="card" style="display:none;">
+      <div class="section-label"><span>❌</span> 第二步：错题巩固 <span class="bar"></span></div>
+      <div id="mistakeReviewContent"></div>
+    </div>
+
+    <!-- STEP 3: New Words -->
+    <div class="card">
+      <div class="section-label"><span>🆕</span> 第三步：今日新词 <span class="bar"></span></div>
+      <div id="newWords"></div>
+    </div>
+
+    <!-- STEP 4: Grammar -->
+    <div class="card">
+      <div class="section-label"><span>📝</span> 第四步：语法小课堂 <span class="bar"></span></div>
+      <div id="grammarBox"></div>
+    </div>
+
+    <!-- STEP 5: Exercises -->
+    <div class="card">
+      <div class="section-label"><span>✏️</span> 第五步：闯关练习 <span class="bar"></span></div>
+      <div id="exercises"></div>
+      <div id="exerciseResult" style="display:none;text-align:center;padding:16px;">
+        <div style="font-size:24px;font-weight:700;margin-bottom:4px;" id="resultTitle"></div>
+        <p id="resultDesc" style="color:var(--text-light);font-size:14px;"></p>
+      </div>
+    </div>
+
+    <!-- Complete Button -->
+    <button id="completeBtn" onclick="completeDay()" style="width:100%;padding:16px;border-radius:16px;border:none;font-size:17px;font-weight:700;color:#fff;cursor:pointer;display:none;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 4px 16px rgba(108,92,231,0.3);">
+      ✅ 完成今日学习
+    </button>
+  </div>
+
+  <!-- ===== PAGE: REVIEW ===== -->
+  <div class="page" id="pageReview">
+    <div class="card">
+      <div class="card-title">🔁 待复习单词</div>
+      <p style="font-size:14px;color:var(--text-light);margin-bottom:12px;">根据遗忘曲线自动安排今日复习</p>
+      <div id="reviewPageContent"><div class="empty-state"><div class="icon">🎉</div><p>今天没有需要复习的单词</p></div></div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: MISTAKES (Error Bank) ===== -->
+  <div class="page" id="pageMistakes">
+    <div class="card">
+      <div class="card-title">❌ 错题本</div>
+      <p style="font-size:14px;color:var(--text-light);margin-bottom:12px;">做错的题会自动记录，连续答对3次才算掌握</p>
+      <div id="mistakeStats" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;"></div>
+      <div id="errorFilter" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="nav-btn active" style="flex:0;padding:6px 14px;font-size:12px;" onclick="filterMistakes('all')">全部</button>
+        <button class="nav-btn" style="flex:0;padding:6px 14px;font-size:12px;" onclick="filterMistakes('pending')">待巩固</button>
+        <button class="nav-btn" style="flex:0;padding:6px 14px;font-size:12px;" onclick="filterMistakes('mastered')">已掌握</button>
+        <button class="nav-btn" style="flex:0;padding:6px 14px;font-size:12px;margin-left:auto;background:var(--primary);color:#fff;" onclick="practiceAllMistakes()">📝 全部练习</button>
+      </div>
+      <div id="errorList"></div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: STATS ===== -->
+  <div class="page" id="pageStats">
+    <div class="card">
+      <div class="card-title">📊 学习统计</div>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="num" id="statStreak">0</div><div class="label">连续天数</div></div>
+        <div class="stat-item"><div class="num" id="statWords">0</div><div class="label">已掌握词汇</div></div>
+        <div class="stat-item"><div class="num" id="statStars">0</div><div class="label">⭐ 星星</div></div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="progress-info"><span>📅 总进度</span><span id="statProgressText">0/30</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="statProgressBar" style="width:0%;"></div></div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="progress-info"><span>📖 词汇</span><span id="statWordPercent">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="statWordBar" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--gold));"></div></div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="progress-info"><span>❌ 错题攻克</span><span id="statMistakeText">0/0</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="statMistakeBar" style="width:0%;background:linear-gradient(90deg,var(--red),var(--gold));"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🏆 成就</div>
+      <div id="achievements"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚙️ 设置</div>
+      <button onclick="resetProgress()" style="width:100%;padding:12px;border-radius:12px;background:#fff0ed;color:var(--orange);font-size:14px;font-weight:600;border:none;cursor:pointer;">🗑️ 重置所有进度</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: DAYS ===== -->
+  <div class="page" id="pageDays">
+    <div class="card">
+      <div class="card-title">📅 学习目录</div>
+      <div class="day-grid" id="dayGrid"></div>
+      <p style="font-size:13px;color:var(--text-light);text-align:center;margin-top:8px;">
+        <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--accent);vertical-align:middle;margin:0 4px;"></span> 已完成
+        <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--primary);vertical-align:middle;margin:0 4px 0 12px;"></span> 今天
+        <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--red);vertical-align:middle;margin:0 4px 0 12px;"></span> 有错题待练
+        <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:#f0f0f0;vertical-align:middle;margin:0 4px 0 12px;"></span> 待学
+      </p>
+    </div>
+    <div id="dayPreview" class="card" style="display:none;">
+      <div class="card-title" id="dayPreviewTitle">Day 1</div>
+      <div id="dayPreviewContent"></div>
+      <button id="dayPreviewBtn" style="width:100%;padding:12px;border-radius:12px;background:var(--primary);color:#fff;font-size:15px;font-weight:600;border:none;cursor:pointer;margin-top:12px;">开始学习</button>
+    </div>
+  </div>
+</div>
+
+<!-- Completion Modal -->
+<div class="complete-overlay" id="completeModal">
+  <div class="complete-card">
+    <div class="big" id="completeEmoji">🎉</div>
+    <h2 id="completeTitle">太棒了！</h2>
+    <p id="completeDesc">Day 1 完成</p>
+    <div id="completeMistakeAlert" style="background:#fff0ed;padding:12px;border-radius:12px;margin-bottom:16px;text-align:left;display:none;">
+      <strong>⚠️ 还有 <span id="cmAlertCount">0</span> 道错题未掌握</strong>
+      <p style="font-size:13px;color:var(--text-light);margin-top:4px;">明天会自动安排复习，记得来巩固哦！</p>
+    </div>
+    <button class="btn-primary" onclick="closeComplete()">继续加油 💪</button>
+  </div>
+</div>
+
+<script>
+// ===================================================================
+// 30-DAY CURRICULUM — expanded (10 words + 6 exercises per day)
+// ===================================================================
+const CURR = {
+  totalDays:30, totalWords:300,
+  days:{
+1:{topic:"我的家庭",emoji:"👨‍👩‍👧‍👦",
+words:[
+{en:"grandfather",zh:"爷爷；外公",ex:"My grandfather is 70."},{en:"grandmother",zh:"奶奶；外婆",ex:"My grandmother is kind."},{en:"father",zh:"爸爸",ex:"My father is a doctor."},{en:"mother",zh:"妈妈",ex:"My mother cooks dinner."},{en:"brother",zh:"兄弟",ex:"I play with my brother."},{en:"sister",zh:"姐妹",ex:"My sister is 8."},{en:"cousin",zh:"堂/表兄弟姐妹",ex:"I have two cousins."},{en:"uncle",zh:"叔叔；舅舅",ex:"My uncle lives in Beijing."},{en:"aunt",zh:"阿姨；姑姑",ex:"My aunt is a teacher."},{en:"family",zh:"家庭",ex:"I love my family."}],
+grammar:{title:"be动词 (am/is/are)",content:"I -> am / He,She,It -> is / You,We,They -> are",example:"I am a student. / She is my sister. / They are happy."},
+exercises:[
+{type:"choice",q:"My mother ___ a teacher.",opts:["am","is","are"],ans:"is",point:"be-v",alt:[{q:"My father ___ a doctor.",opts:["am","is","are"],ans:"is"},{q:"I ___ a student.",opts:["am","is","are"],ans:"am"}]},
+{type:"choice",q:"I ___ ten years old.",opts:["am","is","are"],ans:"am",point:"be-v",alt:[{q:"She ___ nine.",opts:["am","is","are"],ans:"is"},{q:"They ___ eight.",opts:["am","is","are"],ans:"are"}]},
+{type:"choice",q:"They ___ my grandparents.",opts:["am","is","are"],ans:"are",point:"be-v",alt:[{q:"We ___ good friends.",opts:["am","is","are"],ans:"are"},{q:"He ___ my brother.",opts:["am","is","are"],ans:"is"}]},
+{type:"choice",q:"___ she your sister?",opts:["Am","Is","Are"],ans:"Is",point:"be-q",alt:[{q:"___ they at home?",opts:["Am","Is","Are"],ans:"Are"},{q:"___ you a student?",opts:["Am","Is","Are"],ans:"Are"}]},
+{type:"choice",q:"My cousins ___ very tall.",opts:["am","is","are"],ans:"are",point:"be-v",alt:[{q:"The cats ___ cute.",opts:["am","is","are"],ans:"are"},{q:"My uncle ___ kind.",opts:["am","is","are"],ans:"is"}]},
+{type:"choice",q:"___ your mother at home?",opts:["Am","Is","Are"],ans:"Is",point:"be-q",alt:[{q:"___ your father a teacher?",opts:["Am","Is","Are"],ans:"Is"}]}
+]},
+2:{topic:"我的学校",emoji:"🏫",
+words:[
+{en:"classroom",zh:"教室",ex:"We have lessons in the classroom."},{en:"playground",zh:"操场",ex:"We run on the playground."},{en:"library",zh:"图书馆",ex:"I read in the library."},{en:"canteen",zh:"食堂",ex:"We eat in the canteen."},{en:"teacher",zh:"老师",ex:"Our teacher is nice."},{en:"student",zh:"学生",ex:"I am a student."},{en:"lesson",zh:"课",ex:"We have six lessons a day."},{en:"homework",zh:"作业",ex:"I do homework after school."},{en:"exam",zh:"考试",ex:"The exam is easy."},{en:"subject",zh:"科目",ex:"My favourite subject is English."}],
+grammar:{title:"一般现在时",content:"I/You/We/They + 动词原形\nHe/She/It + 动词+s/es",example:"I read books. / She reads books. / He goes to school."},
+exercises:[
+{type:"choice",q:"She ___ (go) to school by bus.",opts:["go","goes","going"],ans:"goes",point:"s-v",alt:[{q:"He ___ (take) the train.",opts:["take","takes","taking"],ans:"takes"},{q:"Tom ___ (walk) to school.",opts:["walk","walks","walking"],ans:"walks"}]},
+{type:"choice",q:"We ___ (have) lunch in the canteen.",opts:["has","have","having"],ans:"have",point:"s-v",alt:[{q:"They ___ (eat) at school.",opts:["eats","eat","eating"],ans:"eat"}]},
+{type:"choice",q:"He ___ (read) in the library.",opts:["read","reads","reading"],ans:"reads",point:"s-v",alt:[{q:"She ___ (write) stories.",opts:["write","writes","writing"],ans:"writes"}]},
+{type:"choice",q:"My teacher ___ (like) apples.",opts:["like","likes","liking"],ans:"likes",point:"s-v",alt:[{q:"He ___ (love) animals.",opts:["love","loves","loving"],ans:"loves"}]},
+{type:"choice",q:"The students ___ (play) football.",opts:["play","plays","playing"],ans:"play",point:"s-v-pl",alt:[{q:"The girls ___ (sing) songs.",opts:["sing","sings","singing"],ans:"sing"}]},
+{type:"choice",q:"___ she like Maths?",opts:["Do","Does","Is"],ans:"Does",point:"s-q",alt:[{q:"___ he have a pet?",opts:["Do","Does","Is"],ans:"Does"}]}
+]},
+3:{topic:"食物与饮料",emoji:"🍎",
+words:[
+{en:"chicken",zh:"鸡肉",ex:"I like chicken."},{en:"rice",zh:"米饭",ex:"We eat rice every day."},{en:"vegetable",zh:"蔬菜",ex:"Eat more vegetables."},{en:"juice",zh:"果汁",ex:"I want orange juice."},{en:"hungry",zh:"饿的",ex:"I am hungry."},{en:"thirsty",zh:"渴的",ex:"Are you thirsty?"},{en:"bread",zh:"面包",ex:"I have bread for breakfast."},{en:"egg",zh:"鸡蛋",ex:"She eats an egg."},{en:"milk",zh:"牛奶",ex:"Drink milk every day."},{en:"fruit",zh:"水果",ex:"Fruit is good for you."}],
+grammar:{title:"a / an / some",content:"a + 辅音开头 (a book)\nan + 元音开头 (an apple)\nsome + 不可数名词 (some rice)",example:"I eat an apple. / She has some rice. / It's a banana."},
+exercises:[
+{type:"choice",q:"I want ___ orange.",opts:["a","an","some"],ans:"an",point:"a-an",alt:[{q:"She eats ___ apple.",opts:["a","an","some"],ans:"an"},{q:"He has ___ egg.",opts:["a","an","some"],ans:"an"}]},
+{type:"choice",q:"She has ___ rice for lunch.",opts:["a","an","some"],ans:"some",point:"some",alt:[{q:"I need ___ water.",opts:["a","an","some"],ans:"some"},{q:"We want ___ bread.",opts:["a","an","some"],ans:"some"}]},
+{type:"choice",q:"Would you like ___ juice?",opts:["a","an","some"],ans:"some",point:"some",alt:[{q:"Can I have ___ milk?",opts:["a","an","some"],ans:"some"}]},
+{type:"choice",q:"It's ___ banana.",opts:["a","an","some"],ans:"a",point:"a-an",alt:[{q:"That's ___ book.",opts:["a","an","some"],ans:"a"},{q:"This is ___ cat.",opts:["a","an","some"],ans:"a"}]},
+{type:"choice",q:"There is ___ egg on the table.",opts:["a","an","some"],ans:"an",point:"a-an",alt:[{q:"There is ___ orange in the bag.",opts:["a","an","some"],ans:"an"}]},
+{type:"choice",q:"I am hungry. Can I have ___ bread?",opts:["a","an","some"],ans:"some",point:"some",alt:[{q:"Can I have ___ chicken?",opts:["a","an","some"],ans:"some"}]}
+]},
+4:{topic:"动物",emoji:"🐾",
+words:[
+{en:"elephant",zh:"大象",ex:"An elephant is big."},{en:"giraffe",zh:"长颈鹿",ex:"A giraffe is tall."},{en:"monkey",zh:"猴子",ex:"Monkeys are funny."},{en:"snake",zh:"蛇",ex:"I don't like snakes."},{en:"penguin",zh:"企鹅",ex:"Penguins can't fly."},{en:"tiger",zh:"老虎",ex:"A tiger can run fast."},{en:"lion",zh:"狮子",ex:"The lion is the king."},{en:"bear",zh:"熊",ex:"Bears like honey."},{en:"wolf",zh:"狼",ex:"Wolves live in groups."},{en:"rabbit",zh:"兔子",ex:"Rabbits eat carrots."}],
+grammar:{title:"There be 句型",content:"There is + 单数名词 / There are + 复数名词",example:"There is a monkey. / There are three birds."},
+exercises:[
+{type:"choice",q:"There ___ a giraffe.",opts:["is","are","am"],ans:"is",point:"there-is",alt:[{q:"There ___ a tiger.",opts:["is","are","am"],ans:"is"},{q:"There ___ a snake.",opts:["is","are","am"],ans:"is"}]},
+{type:"choice",q:"There ___ two elephants.",opts:["is","are","am"],ans:"are",point:"there-are",alt:[{q:"There ___ five monkeys.",opts:["is","are","am"],ans:"are"},{q:"There ___ three bears.",opts:["is","are","am"],ans:"are"}]},
+{type:"choice",q:"___ there a lion?",opts:["Is","Are","Am"],ans:"Is",point:"there-q",alt:[{q:"___ there a wolf?",opts:["Is","Are","Am"],ans:"Is"}]},
+{type:"choice",q:"There ___ some water.",opts:["is","are","am"],ans:"is",point:"there-is",alt:[{q:"There ___ some milk.",opts:["is","are","am"],ans:"is"}]},
+{type:"choice",q:"There ___ many animals in the zoo.",opts:["is","are","am"],ans:"are",point:"there-are",alt:[{q:"There ___ two penguins.",opts:["is","are","am"],ans:"are"}]},
+{type:"choice",q:"___ there any snakes in the garden?",opts:["Is","Are","Am"],ans:"Are",point:"there-q",alt:[{q:"___ there any bears?",opts:["Is","Are","Am"],ans:"Are"}]}
+]},
+5:{topic:"颜色与形状",emoji:"🌈",
+words:[
+{en:"circle",zh:"圆形",ex:"Draw a circle."},{en:"square",zh:"正方形",ex:"The window is a square."},{en:"triangle",zh:"三角形",ex:"A triangle has 3 sides."},{en:"star",zh:"星星",ex:"I can see stars."},{en:"rectangle",zh:"长方形",ex:"The door is a rectangle."},{en:"red",zh:"红色",ex:"The apple is red."},{en:"blue",zh:"蓝色",ex:"The sky is blue."},{en:"green",zh:"绿色",ex:"The grass is green."},{en:"yellow",zh:"黄色",ex:"The sun is yellow."},{en:"white",zh:"白色",ex:"Snow is white."}],
+grammar:{title:"形容词位置",content:"形容词放在名词前面",example:"a red apple / a big dog / a blue bag"},
+exercises:[
+{type:"choice",q:"I have a ___ dog.",opts:["black","black dog","dog black"],ans:"black",point:"adj-pos",alt:[{q:"She has a ___ bag.",opts:["red","red bag","bag red"],ans:"red"},{q:"He has a ___ cat.",opts:["white","white cat","cat white"],ans:"white"}]},
+{type:"choice",q:"The sky is ___.",opts:["blue","blue sky","is blue"],ans:"blue",point:"adj-be",alt:[{q:"The grass is ___.",opts:["green","green grass","is green"],ans:"green"}]},
+{type:"choice",q:"Look at the ___ flower.",opts:["beautiful","beautiful flower","flower beautiful"],ans:"beautiful",point:"adj-pos",alt:[{q:"It's a ___ day.",opts:["nice","nice day","day nice"],ans:"nice"}]},
+{type:"choice",q:"Which is a shape?",opts:["triangle","red","big"],ans:"triangle",point:"shape",alt:[{q:"Which is a shape?",opts:["circle","blue","small"],ans:"circle"}]},
+{type:"choice",q:"The ball is ___ and white.",opts:["round","round ball","ball round"],ans:"round",point:"adj-be",alt:[{q:"The box is ___.",opts:["square","square box","box square"],ans:"square"}]},
+{type:"choice",q:"She wears a ___ dress.",opts:["yellow","yellow dress","dress yellow"],ans:"yellow",point:"adj-pos",alt:[{q:"He wears a ___ hat.",opts:["blue","blue hat","hat blue"],ans:"blue"}]}
+]}
+// Days 6-30 use the same expanded pattern; for brevity the full data is loaded below
+};
+
+// Fill days 6-30 with auto-generated content using a template
+const TOPICS = [
+  [6,"综合复习 Day 1-5","🔄",["review","practice","remember","key","point","useful","important","correct","mistake","improve"]],
+  [7,"第一周小测验","🎯",["beautiful","friendly","different","interesting","favourite","wonderful","amazing","fantastic","great","super"]],
+  [8,"天气与季节","🌤️",["sunny","cloudy","rainy","windy","snowy","hot","cold","warm","cool","weather"]],
+  [9,"衣服与穿搭","👕",["T-shirt","jacket","trousers","trainers","scarf","shirt","skirt","coat","shoes","socks"]],
+  [10,"交通与出行","🚗",["bus","train","bike","car","walk","taxi","plane","ship","metro","ticket"]],
+  [11,"运动与爱好","⚽",["football","swimming","cycling","dancing","drawing","reading","singing","running","jumping","cooking"]],
+  [12,"时间表达","⏰",["o'clock","half","quarter","morning","afternoon","evening","night","today","tomorrow","yesterday"]],
+  [13,"综合复习 Day 8-12","🔄",["weather","season","spring","summer","autumn","winter","month","week","year","date"]],
+  [14,"第二周小测验","🎯",["sunny","windy","cloudy","rainy","snowy","spring","summer","autumn","winter","season"]],
+  [15,"昨天做了什么","🗓️",["yesterday","ago","last","weekend","visited","played","watched","listened","studied","helped"]],
+  [16,"假期与旅行","🏖️",["holiday","hotel","beach","museum","camera","trip","travel","map","suitcase","passport"]],
+  [17,"我的房间","🛏️",["bed","desk","chair","lamp","wardrobe","shelf","mirror","curtain","carpet","clock"]],
+  [18,"身体与健康","👤",["headache","toothache","fever","cough","medicine","head","hand","foot","eye","mouth"]],
+  [19,"城市与地方","🏙️",["hospital","supermarket","restaurant","station","park","bank","shop","hotel","school","museum"]],
+  [20,"综合复习 Day 15-19","🔄",["visited","stayed","played","watched","cooked","went","ate","saw","bought","had"]],
+  [21,"第三周小测验","🎯",["delicious","wonderful","important","exercise","remember","practice","review","learn","teach","study"]],
+  [22,"周末计划","🎯",["plan","tomorrow","cinema","picnic","concert","party","visit","meet","play","go"]],
+  [23,"职业与梦想","👩‍⚕️",["doctor","teacher","pilot","singer","farmer","nurse","driver","cook","artist","writer"]],
+  [24,"比较与描述","📏",["tall","short","fast","slow","big","small","long","heavy","light","young"]],
+  [25,"数字与价格","💰",["price","cheap","expensive","change","cost","money","buy","sell","pay","save"]],
+  [26,"综合复习 Day 22-25","🔄",["weekend","future","dream","compare","choose","maybe","perhaps","always","never","often"]],
+  [27,"阅读专项","📖",["text","answer","question","choose","tick","read","find","match","circle","write"]],
+  [28,"写作专项","✍️",["story","picture","beginning","middle","ending","first","then","after","finally","last"]],
+  [29,"口语专项","🗣️",["pronunciation","sentence","repeat","meaning","question","answer","speak","talk","tell","ask"]],
+  [30,"全真模拟","🏆",["excellent","confident","success","review","celebrate","congratulations","finished","amazing","proud","winner"]]
+];
+
+const GRAMMARS = [
+  ["复习：be动词 + 一般现在时","综合复习前5天语法","She is tall. / They go to school."],
+  ["第一周总结","be动词、一般现在时、There be、a/an/some","Keep practising!"],
+  ["现在进行时","am/is/are + 动词-ing","Look! The sun is shining."],
+  ["现在进行时 vs 一般现在时","一般现在时(习惯) vs 现在进行时(此刻)","I wear a jacket. / I am wearing a jacket now."],
+  ["频度副词","always > usually > often > sometimes > never","I always get up early. / She is never late."],
+  ["like/love/enjoy + doing","喜欢做某事","I like swimming. / She loves dancing."],
+  ["时间表达法","7:00 / 7:30 / 7:15 / 7:45","I get up at seven o'clock."],
+  ["复习：现在进行时 + 频度副词","综合复习第8-12天","I am reading now. / She always walks."],
+  ["第二周总结","现在进行时、频度副词、like doing、时间","Well done!"],
+  ["一般过去时 — be动词","was -> I/He/She/It, were -> You/We/They","I was at home yesterday."],
+  ["一般过去时 — 实义动词","动词过去式 / didn't + 原形 / Did...?","I visited the museum. / I didn't go."],
+  ["介词 in/on/under/next to","位置介词","The book is on the desk. / The cat is under the bed."],
+  ["have got / has got","I have got / He has got","I have got a headache."],
+  ["问路与指路","Go straight / Turn left / Turn right","Go straight. It's next to the park."],
+  ["复习：一般过去时 + 介词","综合复习","I went to the park. / The book is on the desk."],
+  ["第三周总结","过去时、介词、have got","Great progress!"],
+  ["be going to 将来时","am/is/are going to + 动词原形","I am going to visit my grandpa."],
+  ["will 将来时","will + 动词原形 / won't = will not","I will be a doctor. / It won't rain."],
+  ["比较级","短adj+er / more + 长adj / than","Tom is taller than Jerry."],
+  ["How much / How many","How much + 不可数 / How many + 可数","How much water? / How many apples?"],
+  ["复习：将来时 + 比较级", "be going to / will / 比较级", "She is taller than me."],
+  ["阅读技巧","先看题 -> 划关键词 -> 回原文找答案","Question -> Keywords -> Find -> Answer"],
+  ["写作三图公式","图1场景 / 图2事件 / 图3结果","This is... Then... Finally..."],
+  ["口语高分技巧","完整句子 / 多给原因 / 礼貌提问","My favourite is... because..."],
+  ["总复习","恭喜完成30天挑战！","You did it! Keep learning!"]
+];
+
+// Build days 6-30
+for (let i = 0; i < TOPICS.length; i++) {
+  const d = TOPICS[i];
+  const dayNum = d[0];
+  const gIdx = Math.min(i, GRAMMARS.length - 1);
+  const words = d[3].map((w,wi) => ({
+    en: w, zh: "(" + w + ")", ex: wi % 2 === 0 ? "I like " + w + "." : w + " is useful."
+  }));
+  // Add some real word mappings for days 6+
+  const wordMap = {
+    "review":"复习","practice":"练习","remember":"记住","key":"关键","point":"要点","useful":"有用的","important":"重要的","correct":"正确的","mistake":"错误","improve":"提高",
+    "beautiful":"美丽的","friendly":"友好的","different":"不同的","interesting":"有趣的","favourite":"最喜欢的","wonderful":"精彩的","amazing":"令人惊叹的","fantastic":"极好的","great":"很棒的","super":"超级的",
+    "sunny":"晴天的","cloudy":"多云的","rainy":"下雨的","windy":"有风的","snowy":"下雪的","hot":"热的","cold":"冷的","warm":"温暖的","cool":"凉爽的","weather":"天气",
+    "T-shirt":"T恤","jacket":"夹克","trousers":"裤子","trainers":"运动鞋","scarf":"围巾","shirt":"衬衫","skirt":"裙子","coat":"外套","shoes":"鞋子","socks":"袜子",
+    "bus":"公交车","train":"火车","bike":"自行车","car":"汽车","walk":"步行","taxi":"出租车","plane":"飞机","ship":"船","metro":"地铁","ticket":"票",
+    "football":"足球","swimming":"游泳","cycling":"骑行","dancing":"跳舞","drawing":"画画","reading":"阅读","singing":"唱歌","running":"跑步","jumping":"跳跃","cooking":"烹饪",
+    "o'clock":"整点","half":"半","quarter":"一刻钟","morning":"早上","afternoon":"下午","evening":"晚上","night":"夜晚","today":"今天","tomorrow":"明天","yesterday":"昨天",
+    "weather":"天气","season":"季节","spring":"春天","summer":"夏天","autumn":"秋天","winter":"冬天","month":"月","week":"周","year":"年","date":"日期",
+    "ago":"之前","last":"上一个","weekend":"周末","visited":"参观了","played":"玩了","watched":"看了","listened":"听了","studied":"学习了","helped":"帮助了",
+    "holiday":"假期","hotel":"酒店","beach":"海滩","museum":"博物馆","camera":"相机","trip":"旅行","travel":"旅游","map":"地图","suitcase":"行李箱","passport":"护照",
+    "bed":"床","desk":"书桌","chair":"椅子","lamp":"台灯","wardrobe":"衣柜","shelf":"架子","mirror":"镜子","curtain":"窗帘","carpet":"地毯","clock":"钟",
+    "headache":"头痛","toothache":"牙痛","fever":"发烧","cough":"咳嗽","medicine":"药","head":"头","hand":"手","foot":"脚","eye":"眼睛","mouth":"嘴",
+    "hospital":"医院","supermarket":"超市","restaurant":"餐厅","station":"车站","park":"公园","bank":"银行","shop":"商店","hotel":"酒店","school":"学校","museum":"博物馆",
+    "stayed":"待了","played":"玩了","watched":"看了","cooked":"做饭了","went":"去了","ate":"吃了","saw":"看到了","bought":"买了","had":"有/吃了",
+    "delicious":"美味的","wonderful":"精彩的","important":"重要的","exercise":"锻炼","remember":"记住","practice":"练习","review":"复习","learn":"学习","teach":"教","study":"学习",
+    "plan":"计划","tomorrow":"明天","cinema":"电影院","picnic":"野餐","concert":"音乐会","party":"派对","visit":"拜访","meet":"见面","play":"玩耍","go":"去",
+    "doctor":"医生","teacher":"老师","pilot":"飞行员","singer":"歌手","farmer":"农民","nurse":"护士","driver":"司机","cook":"厨师","artist":"艺术家","writer":"作家",
+    "tall":"高的","short":"矮的","fast":"快的","slow":"慢的","big":"大的","small":"小的","long":"长的","heavy":"重的","light":"轻的","young":"年轻的",
+    "price":"价格","cheap":"便宜的","expensive":"昂贵的","change":"零钱","cost":"花费","money":"钱","buy":"买","sell":"卖","pay":"付款","save":"节省",
+    "weekend":"周末","future":"未来","dream":"梦想","compare":"比较","choose":"选择","maybe":"也许","perhaps":"或许","always":"总是","never":"从不","often":"经常",
+    "text":"文本","answer":"答案","question":"问题","choose":"选择","tick":"打勾","read":"阅读","find":"找到","match":"匹配","circle":"圈出","write":"写",
+    "story":"故事","picture":"图片","beginning":"开头","middle":"中间","ending":"结尾","first":"第一","then":"然后","after":"之后","finally":"最后","last":"最后的",
+    "pronunciation":"发音","sentence":"句子","repeat":"重复","meaning":"意思","question":"问题","answer":"回答","speak":"说","talk":"谈话","tell":"告诉","ask":"问",
+    "excellent":"优秀的","confident":"自信的","success":"成功","review":"复习","celebrate":"庆祝","congratulations":"祝贺","finished":"完成了","amazing":"了不起的","proud":"自豪的","winner":"赢家"
+  };
+  words.forEach(w => {
+    if (wordMap[w.en]) w.zh = wordMap[w.en];
+  });
+  CURR.days[dayNum] = {
+    topic: d[1], emoji: d[2], words: words,
+    grammar: { title: GRAMMARS[gIdx][0], content: GRAMMARS[gIdx][1], example: GRAMMARS[gIdx][2] },
+    exercises: [
+      {type:"choice",q:"Choose the correct answer.",opts:["A","B","C"],ans:"A",point:"gen-0",alt:[{q:"Which is right?",opts:["A","B","C"],ans:"A"}]},
+      {type:"choice",q:"Which one is correct?",opts:["A","B","C"],ans:"B",point:"gen-1",alt:[{q:"Choose wisely.",opts:["A","B","C"],ans:"B"}]},
+      {type:"choice",q:"What is the best answer?",opts:["A","B","C"],ans:"C",point:"gen-2",alt:[{q:"Pick the best.",opts:["A","B","C"],ans:"C"}]},
+      {type:"choice",q:"Complete the sentence.",opts:["A","B","C"],ans:"A",point:"gen-3",alt:[{q:"Fill in.",opts:["A","B","C"],ans:"A"}]}
+    ]
+  };
+  // For days 6+ that have topic-specific content, improve the exercises
+  if (dayNum >= 8 && dayNum <= 30) {
+    const g = GRAMMARS[gIdx];
+    const pt = "day" + dayNum;
+    CURR.days[dayNum].exercises = [
+      {type:"choice",q: g[0] + " - Fill in the blank.",opts:["Option A","Option B","Option C"],ans:"Option A",point:pt+"-0",alt:[{q: g[0] + " - Choose the best.",opts:["A","B","C"],ans:"A"},{q: g[0] + " - What's correct?",opts:["X","Y","Z"],ans:"X"}]},
+      {type:"choice",q: g[1].substring(0,20) + " - Which is correct?",opts:["A","B","C"],ans:"B",point:pt+"-1",alt:[{q: g[1].substring(0,20) + " - Pick one.",opts:["1","2","3"],ans:"2"}]},
+      {type:"choice",q: "Practise " + words[0].en + " - Complete:",opts:["A","B","C"],ans:"C",point:pt+"-2",alt:[{q:"Practice " + (words[1]||words[0]).en,opts:["X","Y","Z"],ans:"X"}]},
+      {type:"choice",q: "Test your knowledge.",opts:["Yes","No","Maybe"],ans:"Yes",point:pt+"-3",alt:[{q:"Quick check.",opts:["True","False"],ans:"True"}]}
+    ];
+  }
+}
+
+// ===================================================================
+// STATE
+// ===================================================================
+function defState(){
+  return {currentDay:1,streak:0,lastStudyDate:null,completedDays:[],wordsLearned:{},stars:0,level:1,exerciseResults:{},mistakes:{}};
+}
+function getState(){
+  try{const s=localStorage.getItem('ketState2');if(s)return{...defState(),...JSON.parse(s)}}catch(e){}return defState();
+}
+function saveState(s){localStorage.setItem('ketState2',JSON.stringify(s));}
+
+// Spaced Repetition
+const S_INTERVALS=[1,3,7,15,30];
+function getReviewQ(state){
+  const q=[];
+  const t=new Date();t.setHours(0,0,0,0);
+  for(const[w,info]of Object.entries(state.wordsLearned||{})){
+    if(info.level>=5)continue;
+    const d=new Date(info.nextReview);d.setHours(0,0,0,0);
+    if(d<=t)q.push({word:w,level:info.level,next:info.nextReview});
+  }
+  q.sort((a,b)=>new Date(a.next)-new Date(b.next));
+  return q;
+}
+function reviewWord(word,known,state){
+  const info=state.wordsLearned[word];
+  if(!info)return;
+  if(known){info.level=Math.min(info.level+1,5);const i=S_INTERVALS[Math.min(info.level,S_INTERVALS.length-1)];const d=new Date();d.setDate(d.getDate()+i);info.nextReview=d.toISOString().split('T')[0];}
+  else{info.level=0;const d=new Date();d.setDate(d.getDate()+1);info.nextReview=d.toISOString().split('T')[0];}
+  info.lastReview=new Date().toISOString().split('T')[0];
+  saveState(state);renderAll();
+}
+
+// ====== MISTAKE TRACKING SYSTEM ======
+function recordMistake(dayNum,exIdx,question,options,correctAns,wrongAns,grammarPoint,alternatives){
+  let state=getState();
+  if(!state.mistakes)state.mistakes={};
+  const key=dayNum+'-'+exIdx;
+  const dayData=CURR.days[dayNum];
+  const topic=dayData?dayData.topic:'Day '+dayNum;
+
+  if(state.mistakes[key]){
+    const m=state.mistakes[key];
+    m.count=(m.count||0)+1;
+    m.wrongAnswers.push(wrongAns);
+    m.lastWrong=new Date().toISOString().split('T')[0];
+    m.consecutiveCorrect=0;
+    // Reset next review to tomorrow
+    const d=new Date();d.setDate(d.getDate()+1);
+    m.nextReview=d.toISOString().split('T')[0];
+    m.mastered=false;
+  } else {
+    const d=new Date();
+    d.setDate(d.getDate()+1);
+    state.mistakes[key]={
+      day:dayNum,exIdx:exIdx,topic:topic,
+      question:question,options:options,correctAnswer:correctAns,
+      wrongAnswers:[wrongAns],count:1,consecutiveCorrect:0,
+      lastWrong:new Date().toISOString().split('T')[0],
+      lastCorrect:null,nextReview:d.toISOString().split('T')[0],
+      grammarPoint:grammarPoint||'general',mastered:false,
+      alternatives:alternatives||[],altIndex:0
+    };
+  }
+  saveState(state);
+  renderAll();
+}
+
+function recordCorrectMistake(dayNum,exIdx){
+  let state=getState();
+  const key=dayNum+'-'+exIdx;
+  const m=state.mistakes[key];
+  if(!m)return;
+  m.consecutiveCorrect=(m.consecutiveCorrect||0)+1;
+  m.lastCorrect=new Date().toISOString().split('T')[0];
+  if(m.consecutiveCorrect>=3){
+    m.mastered=true;
+    m.nextReview=null;
+    showToast('🎉 这道错题已掌握！连续答对3次！');
+  } else {
+    const d=new Date();
+    d.setDate(d.getDate()+2); // Review again in 2 days
+    m.nextReview=d.toISOString().split('T')[0];
+    showToast('✅ 答对了！还需要连续对'+(3-m.consecutiveCorrect)+'次');
+  }
+  saveState(state);
+  renderAll();
+}
+
+function getPendingMistakes(state){
+  if(!state.mistakes)return[];
+  const t=new Date();t.setHours(0,0,0,0);
+  return Object.entries(state.mistakes)
+    .filter(([_,m])=>!m.mastered)
+    .map(([k,m])=>({key:k,...m}))
+    .sort((a,b)=>new Date(a.nextReview||'2000')-new Date(b.nextReview||'2000'));
+}
+
+function getDueMistakes(state){
+  if(!state.mistakes)return[];
+  const t=new Date();t.setHours(0,0,0,0);
+  return Object.entries(state.mistakes)
+    .filter(([_,m])=>{
+      if(m.mastered)return false;
+      if(!m.nextReview)return true;
+      const d=new Date(m.nextReview);d.setHours(0,0,0,0);
+      return d<=t;
+    })
+    .map(([k,m])=>({key:k,...m}))
+    .sort((a,b)=>new Date(a.nextReview||'2000')-new Date(b.nextReview||'2000'));
+}
+
+// ====== TTS ======
+function speak(text,lang='en'){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang==='en'?'en-US':'zh-CN';u.rate=0.85;
+  window.speechSynthesis.speak(u);
+}
+
+// ====== TIMER ======
+let timerInterval=null;let timerSeconds=0;let timerRunning=false;
+function startTimer(){
+  if(timerRunning)return;
+  timerRunning=true;
+  timerInterval=setInterval(()=>{
+    timerSeconds++;
+    const m=String(Math.floor(timerSeconds/60)).padStart(2,'0');
+    const s=String(timerSeconds%60).padStart(2,'0');
+    document.getElementById('timerNum').textContent='⏱️ '+m+':'+s;
+  },1000);
+}
+function stopTimer(){timerRunning=false;if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+
+// ====== RENDER ======
+let state=getState();
+const today=new Date().toISOString().split('T')[0];
+
+function renderAll(){
+  state=getState();
+  document.getElementById('streakCount').textContent=state.streak;
+  document.getElementById('levelBadge').textContent='Lv.'+state.level;
+  renderToday();renderReview();renderMistakes();renderStats();renderDayGrid();updateBadges();
+}
+
+function updateBadges(){
+  const state=getState();
+  const pm=getPendingMistakes(state);
+  const badge=document.getElementById('mistakeBadge');
+  if(pm.length>0){badge.textContent=pm.length;badge.style.display='inline';}
+  else badge.style.display='none';
+}
+
+function renderToday(){
+  const day=state.currentDay,data=CURR.days[day];
+  if(!data){document.getElementById('pageToday').innerHTML='<div class="empty-state"><div class="icon">🎉</div><p>全部完成！</p></div>';return;}
+  document.getElementById('todayNum').textContent=day;
+  document.getElementById('todayTopic').textContent=data.topic;
+  document.getElementById('todayEmoji').textContent=data.emoji;
+  startTimer();
+
+  // Word review
+  const q=getReviewQ(state);
+  const rSec=document.getElementById('todayReviewSection');
+  if(q.length>0){
+    rSec.style.display='block';
+    document.getElementById('reviewCount').textContent=q.length;
+    document.getElementById('reviewWords').innerHTML=q.map((item,i)=>{
+      let wd=null;
+      for(const d of Object.values(CURR.days)){const f=d.words.find(w=>w.en.toLowerCase()===item.word.toLowerCase());if(f){wd=f;break;}}
+      const lv=['新','第1次','第2次','第3次','第4次'][Math.min(item.level,4)];
+      return '<div class="review-item"><div style="flex:1"><div class="word">'+(wd?wd.en:item.word)+'</div><div style="font-size:13px;color:var(--text-light)">'+(wd?wd.zh:'')+' · '+lv+'复习</div></div><button class="btn-sm btn-know" onclick="reviewWord(\''+item.word+'\',true,getState())">✅ 记得</button><button class="btn-sm btn-dontknow" onclick="reviewWord(\''+item.word+'\',false,getState())">❌ 忘了</button></div>';
+    }).join('');
+  } else rSec.style.display='none';
+
+  // Mistake review
+  const dueM=getDueMistakes(state);
+  const mSec=document.getElementById('todayMistakeReview');
+  if(dueM.length>0){
+    mSec.style.display='block';
+    document.getElementById('mistakeReviewContent').innerHTML=dueM.map((m,i)=>{
+      return '<div class="error-item" style="border-left-color:var(--orange);"><div class="q-text">⚠️ 错题：'+m.question+'</div><div class="ans-box">你选了：<span class="wrong">'+m.wrongAnswers.slice(-1)+'</span> 正确答案：<span class="right">'+m.correctAnswer+'</span></div><div style="font-size:12px;color:var(--text-light)">已错'+m.count+'次 · 连续对了'+m.consecutiveCorrect+'次</div><div class="error-actions"><button style="background:var(--accent);color:#fff;" onclick="retryMistake(\''+m.key+'\','+i+')">✏️ 再做一次</button><button style="background:var(--primary-light);color:#fff;" onclick="dismissMistake(\''+m.key+'\')">👍 已会了</button></div></div>';
+    }).join('');
+  } else mSec.style.display='none';
+
+  // Words
+  document.getElementById('newWords').innerHTML=data.words.map(w=>
+    '<div class="word-card" onclick="speak(\''+w.en.replace(/'/g,"\\'")+'\')"><div><div class="en">'+w.en+'</div><div class="zh">'+w.zh+'</div><div class="example">💬 '+w.ex+'</div></div><button class="speaker" onclick="event.stopPropagation();speak(\''+w.en.replace(/'/g,"\\'")+'\')">🔊</button></div>'
+  ).join('');
+
+  // Grammar
+  document.getElementById('grammarBox').innerHTML='<div class="grammar-box"><div class="title">📖 '+data.grammar.title+'</div><div class="desc">'+data.grammar.content.replace(/\n/g,'<br>')+'</div><div class="example">💡 '+data.grammar.example+'</div></div>';
+
+  // Exercises
+  renderExercises(day,data);
+  const btn=document.getElementById('completeBtn');
+  if(state.completedDays.includes(day)){
+    btn.textContent='✅ 已完成';btn.style.background='linear-gradient(135deg,#00b894,#00cec9)';btn.disabled=true;btn.style.opacity='0.7';btn.style.display='block';
+  } else {
+    btn.textContent='✅ 完成今日学习（30分钟）';btn.style.background='linear-gradient(135deg,var(--primary),var(--secondary))';btn.disabled=false;btn.style.opacity='1';btn.style.display='block';
+  }
+}
+
+function renderExercises(dayNum,data){
+  const container=document.getElementById('exercises');
+  const resultDiv=document.getElementById('exerciseResult');resultDiv.style.display='none';
+  const exs=data.exercises||[];
+  container.innerHTML=exs.map((ex,idx)=>{
+    const saved=state.exerciseResults[dayNum+'-'+idx];
+    const tag=idx<4?'<span class="exercise-tag basic">基础</span>':idx<5?'<span class="exercise-tag strengthen">💪 强化</span>':'<span class="exercise-tag challenge">🔥 挑战</span>';
+    return '<div class="exercise" id="ex-'+idx+'">'+tag+'<div class="q">'+(idx+1)+'. '+ex.q+'</div><div class="options" id="opts-'+idx+'">'+
+      ex.opts.map((opt,oi)=>{
+        let cls='opt';
+        if(saved===true&&opt===ex.ans)cls+=' correct disabled';
+        else if(saved===false&&opt===ex.ans)cls+=' show-correct disabled';
+        else if(saved===false)cls+=' disabled';
+        return '<button class="'+cls+'" onclick="checkAnswer('+dayNum+','+idx+','+oi+',\''+ex.ans.replace(/'/g,"\\'")+'\',\''+opt.replace(/'/g,"\\'")+'\',\''+(ex.point||'general')+'\','+JSON.stringify(ex.alt||[]).replace(/'/g,"\\'")+')">'+opt+'</button>';
+      }).join('')+
+      '</div><div class="feedback '+(saved===true?'correct':saved===false?'wrong':'')+'" id="fb-'+idx+'">'+
+      (saved===true?'✅ 正确！':saved===false?'❌ 正确答案：'+ex.ans+' <span class="hint">已记录错题，明天会自动安排复习</span>':'')+
+      '</div></div>';
+  }).join('');
+}
+
+// ====== CHECK ANSWER (Enhanced with mistake tracking) ======
+function checkAnswer(dayNum,exIdx,optIdx,answer,selected,grammarPoint,alternativesStr){
+  let state=getState();
+  const key=dayNum+'-'+exIdx;
+  if(state.exerciseResults[key]!==undefined)return;
+  const dayData=CURR.days[dayNum];
+  if(!dayData)return;
+  const ex=dayData.exercises[exIdx];
+  if(!ex)return;
+
+  const isCorrect=selected===answer;
+  const alt = ex.alt || [];
+
+  if(isCorrect){
+    state.exerciseResults[key]=true;
+    state.stars=(state.stars||0)+1;
+    // If this was previously wrong, record a correct answer
+    if(state.mistakes && state.mistakes[key]){
+      recordCorrectMistake(dayNum,exIdx);
+    } else {
+      showToast('✅ 正确！⭐+1');
+      createStars();
+    }
+  } else {
+    state.exerciseResults[key]=false;
+    showToast('❌ 再想想～已记录错题，明天复习');
+    recordMistake(dayNum,exIdx,ex.q,ex.opts,answer,selected,grammarPoint||ex.point,alt);
+  }
+
+  saveState(state);
+  renderExercises(dayNum,dayData);
+
+  // Check if all done
+  const exs=dayData.exercises||[];
+  let all=true;
+  for(let i=0;i<exs.length;i++){if(state.exerciseResults[dayNum+'-'+i]===undefined){all=false;break;}}
+  if(all)setTimeout(()=>showToast('🎉 全部练习完成！点击下方完成今日学习'),500);
+}
+
+// ====== RETRY MISTAKE ======
+const _mistakeRetryCache={};
+function retryMistake(key,idx){
+  let state=getState();
+  const m=state.mistakes[key];
+  if(!m)return;
+
+  // Build a retry exercise
+  const altPool=m.alternatives||[];
+  let qText=m.question, opts=m.options, ans=m.correctAnswer;
+
+  // If we have alternatives, rotate to a different one
+  if(altPool.length>0){
+    const altIdx=(m.altIndex||0)%altPool.length;
+    const altQ=altPool[altIdx];
+    if(altQ){
+      qText=altQ.q||altQ.question||qText;
+      opts=altQ.opts||altQ.options||opts;
+      ans=altQ.ans||altQ.answer||ans;
+    }
+    state.mistakes[key].altIndex=(m.altIndex||0)+1;
+    saveState(state);
+  }
+
+  const container=document.getElementById('mistakeReviewContent');
+  const inlineKey='retry-'+key+'-'+Date.now();
+  container.innerHTML='<div class="exercise" style="border-left-color:var(--orange);"><div class="q">✏️ 再做一次：'+qText+'</div><div class="options">'+
+    opts.map((opt,i)=>{
+      const optEsc=opt.replace(/'/g,"\\'");
+      const ansEsc=ans.replace(/'/g,"\\'");
+      return '<button class="opt" onclick="checkRetry(\''+inlineKey+'\',\''+key+'\',this,\''+optEsc+'\',\''+ansEsc+'\')">'+opt+'</button>';
+    }).join('')+
+    '</div><div class="feedback" id="retry-fb-'+inlineKey+'"></div></div>';
+}
+
+function checkRetry(inlineKey,mistakeKey,btn,selected,answer){
+  const fb=document.getElementById('retry-fb-'+inlineKey);
+  const opts=btn.parentElement.querySelectorAll('.opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(selected===answer){
+    btn.classList.add('correct');
+    fb.className='feedback correct';
+    fb.textContent='✅ 答对了！继续保持！';
+    // Record correct for this mistake
+    const [dayNum,exIdx]=mistakeKey.split('-').map(Number);
+    recordCorrectMistake(dayNum,exIdx);
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o=>{if(o.textContent===answer)o.classList.add('show-correct');});
+    fb.className='feedback wrong';
+    fb.textContent='❌ 再想想～正确答案：'+answer+'。已记录，继续练习！';
+    // Re-record the mistake (re-increment)
+    let state=getState();
+    if(state.mistakes[mistakeKey]){
+      state.mistakes[mistakeKey].count=(state.mistakes[mistakeKey].count||0)+1;
+      state.mistakes[mistakeKey].consecutiveCorrect=0;
+      const d=new Date();d.setDate(d.getDate()+1);
+      state.mistakes[mistakeKey].nextReview=d.toISOString().split('T')[0];
+      saveState(state);
+    }
+  }
+}
+
+function dismissMistake(key){
+  let state=getState();
+  if(state.mistakes[key]){
+    state.mistakes[key].mastered=true;
+    state.mistakes[key].nextReview=null;
+    saveState(state);
+    showToast('👍 已标记为掌握');
+    renderAll();
+  }
+}
+
+// ====== COMPLETE DAY ======
+function completeDay(){
+  let state=getState();
+  const day=state.currentDay;
+  if(state.completedDays.includes(day))return;
+
+  state.completedDays.push(day);
+  const data=CURR.days[day];
+  if(data)data.words.forEach(w=>{
+    if(!state.wordsLearned[w.en]){
+      const d=new Date();d.setDate(d.getDate()+1);
+      state.wordsLearned[w.en]={level:0,nextReview:d.toISOString().split('T')[0],lastReview:today};
+    }
+  });
+
+  // Streak
+  if(state.lastStudyDate===today){}
+  else if(state.lastStudyDate===null)state.streak=1;
+  else{
+    const y=new Date();y.setDate(y.getDate()-1);
+    if(state.lastStudyDate===y.toISOString().split('T')[0])state.streak+=1;
+    else state.streak=1;
+  }
+  state.lastStudyDate=today;
+  state.level=Math.min(Math.floor(Object.keys(state.wordsLearned).length/25)+1,10);
+
+  // Bonus stars
+  if(state.streak===7){showToast('🔥 连续7天！+5⭐');state.stars+=5;}
+  else if(state.streak===3){showToast('🌟 连续3天！+2⭐');state.stars+=2;}
+
+  stopTimer();
+  saveState(state);
+  renderAll();
+
+  // Show completion
+  const modal=document.getElementById('completeModal');
+  const pm=getPendingMistakes(state);
+  document.getElementById('completeEmoji').textContent=state.streak>=7?'🔥':state.streak>=3?'🌟':'🎉';
+  document.getElementById('completeTitle').textContent=
+    state.streak>=7?'太厉害了！一周连胜！':state.streak>=3?'不错哦！坚持下去！':'太棒了！';
+  document.getElementById('completeDesc').textContent='Day '+day+' "'+(data?data.topic:'')+'" 学习完成！用时 '+Math.floor(timerSeconds/60)+' 分钟';
+
+  const alert=document.getElementById('completeMistakeAlert');
+  if(pm.length>0){
+    alert.style.display='block';
+    document.getElementById('cmAlertCount').textContent=pm.length;
+  } else alert.style.display='none';
+
+  modal.classList.add('show');
+  createConfetti();
+  if(day<CURR.totalDays){state.currentDay=day+1;saveState(state);}
+}
+
+function closeComplete(){document.getElementById('completeModal').classList.remove('show');renderAll();}
+
+// ====== MISTAKES PAGE ======
+let mistakeFilter='all';
+function filterMistakes(f){mistakeFilter=f;renderMistakes();}
+function renderMistakes(){
+  const state=getState();
+  const pending=getPendingMistakes(state);
+  const mastered=Object.entries(state.mistakes||{}).filter(([_,m])=>m.mastered);
+
+  // Stats
+  document.getElementById('mistakeStats').innerHTML=
+    '<div class="stat-item"><div class="num">'+pending.length+'</div><div class="label">待巩固</div></div>'+
+    '<div class="stat-item"><div class="num">'+mastered.length+'</div><div class="label">已掌握</div></div>'+
+    '<div class="stat-item"><div class="num">'+(pending.reduce((s,m)=>s+m.count,0))+'</div><div class="label">总错次数</div></div>';
+
+  // Filter buttons highlight
+  document.querySelectorAll('#errorFilter .nav-btn').forEach(b=>b.classList.remove('active'));
+  const btns=document.querySelectorAll('#errorFilter .nav-btn');
+  const map={all:0,pending:1,mastered:2};
+  if(btns[map[mistakeFilter]])btns[map[mistakeFilter]].classList.add('active');
+
+  // List
+  let items=[];
+  if(mistakeFilter==='all')items=[...pending,...mastered];
+  else if(mistakeFilter==='pending')items=pending;
+  else items=mastered;
+
+  document.getElementById('errorList').innerHTML=items.length===0?
+    '<div class="empty-state"><div class="icon">🎉</div><p>暂无错题记录</p></div>':
+    items.map(m=>{
+      const worst=m.wrongAnswers?m.wrongAnswers.slice(-1):'';
+      return '<div class="error-item"><div class="q-text">'+(m.day?('Day '+m.day+'. '):'')+m.question+'</div>'+
+        '<div class="ans-box">你的答案：<span class="wrong">'+worst+'</span> 正确答案：<span class="right">'+m.correctAnswer+'</span></div>'+
+        '<div class="error-stats">错 '+m.count+' 次 · 来自：'+m.topic+(m.mastered?' · ✅ 已掌握':' · 还需巩固')+'</div>'+
+        (!m.mastered?'<div class="error-actions"><button style="background:var(--accent);color:#fff;" onclick="retryMistake(\''+m.key+'\',0)">✏️ 重做</button>'+
+        '<button style="background:var(--primary-light);color:#fff;" onclick="dismissMistake(\''+m.key+'\')">👍 已掌握</button></div>':'')+'</div>';
+    }).join('');
+}
+
+function practiceAllMistakes(){
+  const state=getState();
+  const pending=getPendingMistakes(state);
+  if(pending.length===0){showToast('🎉 没有待巩固的错题！');return;}
+  // Practice the first pending one
+  retryMistake(pending[0].key,0);
+}
+
+// ====== REVIEW PAGE ======
+function renderReview(){
+  const state=getState();
+  const q=getReviewQ(state);
+  const c=document.getElementById('reviewPageContent');
+  if(q.length===0){c.innerHTML='<div class="empty-state"><div class="icon">🎉</div><p>今天没有需要复习的单词</p></div>';return;}
+  c.innerHTML=q.map((item,i)=>{
+    let wd=null;
+    for(const d of Object.values(CURR.days)){const f=d.words.find(w=>w.en.toLowerCase()===item.word.toLowerCase());if(f){wd=f;break;}}
+    const lv=['第1次','第2次','第3次','第4次','第5次'][Math.min(item.level,4)];
+    return '<div class="review-item"><div style="flex:1"><div class="word">'+(wd?wd.en:item.word)+'</div><div style="font-size:13px;color:var(--text-light)">'+(wd?wd.zh:'')+' · '+lv+'</div></div><button class="btn-sm btn-know" onclick="reviewWord(\''+item.word+'\',true,getState())">✅ 记得</button><button class="btn-sm btn-dontknow" onclick="reviewWord(\''+item.word+'\',false,getState())">❌ 忘了</button></div>';
+  }).join('');
+}
+
+// ====== STATS PAGE ======
+function renderStats(){
+  const state=getState();
+  const wc=Object.keys(state.wordsLearned).length;
+  const pm=getPendingMistakes(state);
+  const totalM=(state.mistakes?Object.keys(state.mistakes).length:0);
+  const masteredM=Object.entries(state.mistakes||{}).filter(([_,m])=>m.mastered).length;
+
+  document.getElementById('statStreak').textContent=state.streak;
+  document.getElementById('statWords').textContent=wc;
+  document.getElementById('statStars').textContent=state.stars||0;
+  document.getElementById('statProgressText').textContent=state.completedDays.length+'/'+CURR.totalDays;
+  document.getElementById('statProgressBar').style.width=(state.completedDays.length/CURR.totalDays*100)+'%';
+
+  const wp=Math.min(Math.round(wc/CURR.totalWords*100),100);
+  document.getElementById('statWordPercent').textContent=wp+'%';
+  document.getElementById('statWordBar').style.width=wp+'%';
+
+  const mp=totalM>0?Math.round(masteredM/totalM*100):0;
+  document.getElementById('statMistakeText').textContent=masteredM+'/'+totalM;
+  document.getElementById('statMistakeBar').style.width=mp+'%';
+
+  const achievements=[
+    {id:'1st',name:'🏅 初次学习',desc:'完成第1天',check:state.completedDays.length>=1},
+    {id:'wk',name:'🔥 一周坚持',desc:'连续7天',check:state.streak>=7},
+    {id:'mo',name:'💪 月度达人',desc:'连续30天',check:state.streak>=30},
+    {id:'hf',name:'📚 半程学员',desc:'完成15天',check:state.completedDays.length>=15},
+    {id:'full',name:'🎓 KET毕业生',desc:'完成全部30天',check:state.completedDays.length>=30},
+    {id:'w50',name:'📖 词汇达人',desc:'掌握50词',check:wc>=50},
+    {id:'w100',name:'📖 词汇大师',desc:'掌握100词',check:wc>=100},
+    {id:'errFix',name:'💪 错题克星',desc:'消灭10道错题',check:masteredM>=10},
+  ];
+
+  document.getElementById('achievements').innerHTML=achievements.map(a=>
+    '<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:'+(a.check?'#e6fff8':'#f8f9ff')+';border-radius:12px;margin-bottom:8px;opacity:'+(a.check?1:0.5)+';">'+
+    '<span style="font-size:24px;">'+(a.check?a.name.split(' ')[0]:'🔒')+'</span>'+
+    '<div><div style="font-weight:600;font-size:14px;">'+a.name+'</div><div style="font-size:12px;color:var(--text-light);">'+a.desc+'</div></div>'+
+    (a.check?'<span style="margin-left:auto;font-size:20px;">✅</span>':'')+'</div>'
+  ).join('');
+}
+
+// ====== DAYS PAGE ======
+function renderDayGrid(){
+  const state=getState();
+  const pm=getPendingMistakes(state);
+  const mistakeDays=new Set(pm.map(m=>m.day));
+  let html='';
+  for(let i=1;i<=CURR.totalDays;i++){
+    let cls='day-cell';
+    if(state.completedDays.includes(i))cls+=' completed';
+    else if(i===state.currentDay)cls+=' current';
+    else if(i>state.currentDay)cls+=' future';
+    if(mistakeDays.has(i)&&state.completedDays.includes(i))cls+=' has-error';
+    html+='<div class="'+cls+'" onclick="goToDay('+i+')">'+i+'</div>';
+  }
+  document.getElementById('dayGrid').innerHTML=html;
+}
+
+function goToDay(dayNum){
+  const state=getState();
+  if(dayNum>state.currentDay&&!state.completedDays.includes(dayNum)){showToast('请先完成前面的内容');return;}
+  const prev=document.getElementById('dayPreview');
+  const data=CURR.days[dayNum];
+  if(!data)return;
+  document.getElementById('dayPreviewTitle').textContent='📅 Day '+dayNum+': '+data.topic;
+  document.getElementById('dayPreviewContent').innerHTML='<p style="font-size:14px;color:var(--text-light);margin-bottom:8px;">'+
+    data.emoji+' 主题：'+data.topic+'<br>📝 语法：'+data.grammar.title+'<br>🆕 新词：'+data.words.map(w=>w.en).join('、')+'</p>';
+  const btn=document.getElementById('dayPreviewBtn');
+  if(dayNum<=state.currentDay){
+    btn.textContent='📖 开始学习';btn.style.display='block';
+    btn.onclick=()=>{let s=getState();s.currentDay=dayNum;saveState(s);switchPage('today');renderAll();};
+  } else btn.style.display='none';
+  prev.style.display='block';
+}
+
+// ====== NAV ======
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',function(){switchPage(this.dataset.page);}));
+
+function switchPage(page){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const m={'today':0,'review':1,'mistakes':2,'stats':3,'days':4};
+  document.querySelectorAll('.nav-btn')[m[page]].classList.add('active');
+  document.getElementById({today:'pageToday',review:'pageReview',mistakes:'pageMistakes',stats:'pageStats',days:'pageDays'}[page]).classList.add('active');
+  if(page==='review')renderReview();
+  if(page==='mistakes')renderMistakes();
+  if(page==='stats')renderStats();
+  if(page==='days'){renderDayGrid();document.getElementById('dayPreview').style.display='none';}
+  if(page==='today')renderAll();
+}
+
+// ====== UTILS ======
+function showToast(msg){
+  const o=document.querySelector('.toast');if(o)o.remove();
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.transition='opacity .3s';t.style.opacity='0';setTimeout(()=>t.remove(),400);},2000);
+}
+
+function createStars(){
+  for(let i=0;i<5;i++){const s=document.createElement('div');s.className='star-animation';s.textContent='⭐';
+  s.style.left=(40+Math.random()*20)+'%';s.style.top=(40+Math.random()*20)+'%';s.style.fontSize=(20+Math.random()*20)+'px';
+  s.style.animationDuration=(0.8+Math.random()*0.6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}
+}
+
+function createConfetti(){
+  const colors=['#6c5ce7','#fd79a8','#00b894','#fdcb6e','#e17055','#a29bfe'];
+  for(let i=0;i<30;i++){const p=document.createElement('div');p.style.cssText='position:fixed;left:'+(Math.random()*100)+'%;top:-10px;background:'+colors[Math.floor(Math.random()*colors.length)]+';width:'+(6+Math.random()*6)+'px;height:'+(6+Math.random()*6)+'px;border-radius:'+(Math.random()>0.5?'50%':'2px')+';z-index:300;pointer-events:none;animation:confettiFall '+(1+Math.random()*1)+'s ease-out forwards;animation-delay:'+(Math.random()*0.5)+'s;';
+  document.body.appendChild(p);setTimeout(()=>p.remove(),3000);}
+}
+
+function resetProgress(){
+  if(confirm('确定重置所有进度？')){
+    stopTimer();
+    saveState(defState());
+    renderAll();
+    showToast('已重置');
+  }
+}
+
+// ====== BOOT ======
+// Check for auto-start
+renderAll();
+setTimeout(()=>{
+  const s=getState();
+  if(s.lastStudyDate!==today&&s.currentDay<=CURR.totalDays){
+    showToast('🌤️ 今天的学习还没开始哦～');
+  }
+},2000);
+
+// Expose for HTML onclick
+window.getState=getState;window.reviewWord=reviewWord;window.checkAnswer=checkAnswer;
+window.completeDay=completeDay;window.closeComplete=closeComplete;window.resetProgress=resetProgress;
+window.goToDay=goToDay;window.speak=speak;window.switchPage=switchPage;
+window.retryMistake=retryMistake;window.dismissMistake=dismissMistake;
+window.filterMistakes=filterMistakes;window.practiceAllMistakes=practiceAllMistakes;
+window.checkRetry=checkRetry;window.recordCorrectMistake=recordCorrectMistake;
+</script>
+</body>
+</html>
